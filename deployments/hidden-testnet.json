@@ -1,0 +1,134 @@
+{
+  "chainId": 97,
+  "vault": "0x1C41645617903ee7906Ec2eb092EF52bDEb04047",
+  "exchange": "0x796d8c87A819B5030B4A2Dd13EB6f19E638C5335",
+  "assets": [
+    "0x55E54b13Ae408531fcBd0e5cF477bd494ee7AB50",
+    "0x83Bc83B15d0A454Cc625Ce2EeB845f06f7567558",
+    "0xAb5c6a7766C817B9C7a9a860aBDE9075ecee4BF5",
+    "0xD63A8EFC2Db42EB039b5e92368Baf96262f40aC4"
+  ],
+  "recipient": "0x58708468cD6A0977Eb294049BF79DBe08aC76da0",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "transactions": {
+    "deployBNB": {
+      "hash": "0xd5fd55e528a34a3bf0dedd73cfbc575ece6f8f01ce233ff32893fc4576b5ba23",
+      "status": "confirmed",
+      "block": 149366684,
+      "feeWei": "106201500000000"
+    },
+    "deploySOL": {
+      "hash": "0xc44bf7201cb44b842511251758985d0ac5400e0757d9ab5602b578b5e4127836",
+      "status": "confirmed",
+      "block": 149366696,
+      "feeWei": "106201500000000"
+    },
+    "deployETH": {
+      "hash": "0xb531eeba77f98bcd4b21a5b75115b41410f27283db028bc5a320659f6819d937",
+      "status": "confirmed",
+      "block": 149366707,
+      "feeWei": "106201500000000"
+    },
+    "deployStock": {
+      "hash": "0x782631c4f0736227a90ab20bbcffdda8c3dc0a52492ec9da460fe3cbce15fa78",
+      "status": "confirmed",
+      "block": 149366719,
+      "feeWei": "108429500000000"
+    },
+    "deploy": {
+      "hash": "0x7afd69fbfd69da6f9d74267ff4f405987b4f4e0f100f6b256fd5efd0eb5a0601",
+      "status": "confirmed",
+      "block": 149366730,
+      "feeWei": "291614900000000"
+    },
+    "mint": {
+      "hash": "0x12adbab4b25fe83674d9813f7932f7a7b35d94238315bc72729ec6115c01305a",
+      "status": "confirmed",
+      "block": 149366743,
+      "feeWei": "5256300000000"
+    },
+    "approve": {
+      "hash": "0xc6e6c1e5f9ee1f07d27daba39dc791e5d93e238bba3d826243d60738fa2c57fe",
+      "status": "confirmed",
+      "block": 149366753,
+      "feeWei": "4689200000000"
+    },
+    "wrap": {
+      "hash": "0x278426c6d9329002cd89866cb68f96dfc9ec563d988576afa3011fa7f4f45281",
+      "status": "confirmed",
+      "block": 149366763,
+      "feeWei": "37696100000000"
+    },
+    "fundUSDC": {
+      "hash": "0xec364af7a58c4dbe0a9f0cc632dde254fb0391d1d9506cf2a94929e99bbd0937",
+      "status": "confirmed",
+      "block": 149366803,
+      "feeWei": "61544800000000"
+    },
+    "fundBNB": {
+      "hash": "0x88a4d6e77c73dcb126fc75ad9c3193f23344001f19c5ad948fe65a6eeb87c500",
+      "status": "confirmed",
+      "block": 149366823,
+      "feeWei": "53758200000000"
+    },
+    "fundSOL": {
+      "hash": "0x21851331cddf38c92d6ed3cebaccdda1300a63abbae209aaf3b59d122c4385be",
+      "status": "confirmed",
+      "block": 149366839,
+      "feeWei": "53758200000000"
+    },
+    "fundETH": {
+      "hash": "0x3626307b6c0d865c332f4b6fc95587a2415e0cf7b48af5d598e16274587a147e",
+      "status": "confirmed",
+      "block": 149366855,
+      "feeWei": "53759400000000"
+    },
+    "fundStock": {
+      "hash": "0x4a00d2ab1d8230d1aeb5216b1b583e1fa298ac00de5dbeadb3896bf42cd496a7",
+      "status": "confirmed",
+      "block": 149366872,
+      "feeWei": "53759400000000"
+    },
+    "sync": {
+      "hash": "0xa5f00a8e7914b003c64a02664ed1792b1151682e9a893a7dcac59ce17d7c78aa",
+      "status": "confirmed",
+      "block": 149366879,
+      "feeWei": "86951700000000"
+    },
+    "policy": {
+      "hash": "0x192d6f3289986fbe37d38e348e6ffac816913767d506eedd67176f688dfe00c3",
+      "status": "confirmed",
+      "block": 149366915,
+      "feeWei": "89755900000000"
+    },
+    "first": {
+      "hash": "0xf2c4fe395a3b5edaaff831037cd004e116abe58df48e3e1e356df6196abf063f",
+      "status": "confirmed",
+      "block": 149366936,
+      "feeWei": "451126600000000",
+      "reference": "0x4e845a76e035b53a64a7b92e50c525fbdb43650a6c608728e7997b9eeb35197a",
+      "receipt": "0x50eb0af0abaa73e1ca7f2b71a4861ffbbdb462ed64ff00000000000000610500",
+      "checks": [
+        "sender and recipient decrypted receipt",
+        "owner verified legs, fees, budget, balances and shares",
+        "public, recipient and unrelated access checked"
+      ]
+    },
+    "second": {
+      "hash": "0xaee54a8f90813b6dbd4579c082408ee220fb81695e9d85f4670e187dde461974",
+      "status": "confirmed",
+      "block": 149367025,
+      "feeWei": "441030200000000",
+      "reference": "0x373fd3f2b39370b25f6c8fcf36ce58c58df70f5d65352191e12e3cb2fc8bb405",
+      "receipt": "0x16411499a18f9915599afdb643221ef6aa10f3ce15ff00000000000000610500",
+      "checks": [
+        "sender and recipient decrypted receipt",
+        "owner verified legs, fees, budget, balances and shares",
+        "public, recipient and unrelated access checked"
+      ]
+    }
+  },
+  "totalFeeWei": "2111734900000000"
+}
