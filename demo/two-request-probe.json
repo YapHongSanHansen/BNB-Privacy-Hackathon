@@ -1,0 +1,24 @@
+{
+  "mode": "eth_call",
+  "chainId": 97,
+  "block": 149201904,
+  "sender": "0xc6f138Cf52A095D22767Fd3b48f1271D37A140e8",
+  "vault": "0x6E785dc4c0364afE2690e2A5685f4f0696eFA230",
+  "recipient": "0x7d132A4b2442E3029A7CFC1A6C9fB69c62BD7Db7",
+  "receipt": "0x98d6228a3a200d61a3125c098ff133dace77107addff00000000000000610500",
+  "secondReceipt": "0x2c0514f224efcb0e249232fe793d0d04f741595eaaff00000000000000610500",
+  "balance": "0xdcb1d54589969905403bf8d5c54e3a66eee68cfce9ff00000000000000610500",
+  "encryptedValues": [
+    "0x477ba850eb15f072999a4c7b41bac8a95e5dc3f6910000000000000000610500",
+    "0x67d859be7c59b5c7f62db20fc5843811d7ed6758f80100000000000000610500",
+    "0x9d37ed0bd990cf7b55d8b16b24cd01604ebc07a88c0200000000000000610500"
+  ],
+  "checks": [
+    "Owner and recipient have receipt permission",
+    "Unrelated address denied receipt permission",
+    "Sender reserve and balance hidden from recipient",
+    "Duplicate payment ID rejected",
+    "Second request preserved first receipt",
+    "Both receipt handles protected by ACLs"
+  ]
+}

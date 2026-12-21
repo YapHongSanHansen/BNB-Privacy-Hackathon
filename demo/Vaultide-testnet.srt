@@ -1,0 +1,224 @@
+1
+00:00:01,000 --> 00:00:04,368
+Two transactions. Same client,
+same designer. Both confirmed
+
+2
+00:00:04,368 --> 00:00:09,000
+on BNB Smart Chain testnet. Only
+one paid the designer. Can
+
+3
+00:00:09,000 --> 00:00:10,684
+you tell which one?
+
+4
+00:00:13,000 --> 00:00:16,569
+A designer gives a longtime client
+a special rate. A public
+
+5
+00:00:16,569 --> 00:00:19,489
+transfer could reveal that
+discount to every future client
+
+6
+00:00:19,489 --> 00:00:21,112
+who looks up her wallet.
+
+7
+00:00:25,000 --> 00:00:29,250
+In Vaultide, she enters three
+hundred and fifty test USDC. A
+
+8
+00:00:29,250 --> 00:00:33,113
+payment link carries the amount
+and a unique reference. She
+
+9
+00:00:33,113 --> 00:00:34,272
+shares it privately.
+
+10
+00:00:37,000 --> 00:00:40,166
+Here’s the client’s view. The link
+fills in the address and
+
+11
+00:00:40,166 --> 00:00:43,331
+amount. Anyone with the link can
+read the quote, so the
+
+12
+00:00:43,331 --> 00:00:45,058
+client checks it with the
+designer.
+
+13
+00:00:49,000 --> 00:00:52,660
+This is the client’s deployed
+vault. We used a local script
+
+14
+00:00:52,660 --> 00:00:55,654
+to sign the testnet transactions.
+Now we’ll verify both
+
+15
+00:00:55,654 --> 00:00:56,985
+results in the app.
+
+16
+00:01:01,000 --> 00:01:04,896
+The client wrapped four hundred
+units of test USDC. That
+
+17
+00:01:04,896 --> 00:01:08,793
+deposit is public. Inside the
+vault, the client sets an
+
+18
+00:01:08,793 --> 00:01:11,131
+encrypted minimum balance of
+twenty five.
+
+19
+00:01:13,000 --> 00:01:16,409
+Zama lets the vault check two
+things on encrypted data. Can
+
+20
+00:01:16,409 --> 00:01:19,818
+the client cover the invoice? And
+will there still be enough
+
+21
+00:01:19,818 --> 00:01:21,057
+for the next bill?
+
+22
+00:01:25,000 --> 00:01:27,769
+Let’s open the first transaction
+without connecting a
+
+23
+00:01:27,769 --> 00:01:31,231
+wallet. We can see both addresses
+and an encrypted receipt.
+
+24
+00:01:31,231 --> 00:01:34,346
+We still don’t know how much the
+designer received.
+
+25
+00:01:37,000 --> 00:01:40,802
+The designer opens her request,
+pastes the first transaction
+
+26
+00:01:40,802 --> 00:01:43,760
+hash and authorizes decryption.
+Vaultide checks the
+
+27
+00:01:43,760 --> 00:01:46,717
+reference, recipient and amount
+the token actually
+
+28
+00:01:46,717 --> 00:01:47,140
+transferred.
+
+29
+00:01:49,000 --> 00:01:51,992
+The receipt matches the invoice.
+The designer can release
+
+30
+00:01:51,992 --> 00:01:55,650
+the files. She has proof of the
+exact amount without needing
+
+31
+00:01:55,650 --> 00:01:57,312
+to see the client’s balance.
+
+32
+00:02:01,000 --> 00:02:04,854
+The client also requested a rush
+edit for fifty. The second
+
+33
+00:02:04,854 --> 00:02:08,006
+transaction was confirmed too. But
+paying all fifty would
+
+34
+00:02:08,006 --> 00:02:09,758
+leave the client with nothing.
+
+35
+00:02:13,000 --> 00:02:16,718
+Here’s what the designer sees when
+she decrypts that second
+
+36
+00:02:16,718 --> 00:02:20,436
+receipt. Zero tokens arrived. The
+rush edit is still unpaid,
+
+37
+00:02:20,436 --> 00:02:22,666
+even with a successful transaction
+hash.
+
+38
+00:02:25,000 --> 00:02:28,890
+Back in the client’s wallet, we
+decrypt the saved balance.
+
+39
+00:02:28,890 --> 00:02:32,002
+Fifty remains, including the
+protected twenty five. The
+
+40
+00:02:32,002 --> 00:02:34,725
+second request left those funds in
+place.
+
+41
+00:02:37,000 --> 00:02:40,381
+Both wallets can read the
+receipts. The designer cannot
+
+42
+00:02:40,381 --> 00:02:43,386
+decrypt the client’s reserve. A
+stranger still sees
+
+43
+00:02:43,386 --> 00:02:46,392
+addresses, timing and funding
+activity, so the wallets
+
+44
+00:02:46,392 --> 00:02:47,143
+remain identifiable.
+
+45
+00:02:49,000 --> 00:02:52,862
+The designer knows exactly which
+work has been paid for. The
+
+46
+00:02:52,862 --> 00:02:56,374
+client keeps a reserve. And
+neither has to publish the
+
+47
+00:02:56,374 --> 00:02:57,427
+negotiated price onchain.

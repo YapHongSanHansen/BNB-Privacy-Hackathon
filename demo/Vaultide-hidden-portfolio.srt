@@ -1,0 +1,174 @@
+1
+00:00:01,000 --> 00:00:04,661
+Paying a designer should prove the
+bill was paid. It
+
+2
+00:00:04,661 --> 00:00:08,321
+shouldn't tell them what else you
+own. Let's inspect two
+
+3
+00:00:08,321 --> 00:00:09,785
+real BNB testnet transactions.
+
+4
+00:00:13,000 --> 00:00:17,448
+I connect my wallet to Vaultide.
+Here I can pay in
+
+5
+00:00:17,448 --> 00:00:20,683
+confidential USDC from five
+encrypted balances in one
+
+6
+00:00:20,683 --> 00:00:21,492
+personal vault.
+
+7
+00:00:25,000 --> 00:00:28,993
+I authorize a private read with
+Zama. After the payments, my
+
+8
+00:00:28,993 --> 00:00:32,261
+vault holds about sixteen hundred
+and forty nine test
+
+9
+00:00:32,261 --> 00:00:34,439
+dollars. My protected Ether is
+untouched.
+
+10
+00:00:37,000 --> 00:00:40,507
+Here's my first receipt. A hundred
+came from stablecoins.
+
+11
+00:00:40,507 --> 00:00:44,793
+Test BNB and Sol covered the rest,
+including a dollar twenty
+
+12
+00:00:44,793 --> 00:00:46,352
+five in conversion fees.
+
+13
+00:00:49,000 --> 00:00:52,617
+Only forty eight dollars and
+seventy five cents remained in
+
+14
+00:00:52,617 --> 00:00:55,872
+my budget. The next fifty dollar
+request transferred an
+
+15
+00:00:55,872 --> 00:00:58,404
+encrypted zero. No further fees or
+debits.
+
+16
+00:01:01,000 --> 00:01:05,078
+Now we're in the designer's
+wallet. Even with my exact vault
+
+17
+00:01:05,078 --> 00:01:08,414
+address, they can't open my
+holdings. Zama restricts the
+
+18
+00:01:08,414 --> 00:01:09,897
+decryption permissions on chain.
+
+19
+00:01:13,000 --> 00:01:16,242
+The designer verifies the first
+transaction and decrypts
+
+20
+00:01:16,242 --> 00:01:19,485
+three hundred and fifty
+confidential USDC. The funding
+
+21
+00:01:19,485 --> 00:01:21,916
+breakdown is absent from this
+view.
+
+22
+00:01:25,000 --> 00:01:28,596
+The second transaction also
+confirmed. This time the private
+
+23
+00:01:28,596 --> 00:01:32,592
+receipt shows zero. The designer
+knows the second bill is
+
+24
+00:01:32,592 --> 00:01:34,589
+unpaid, without seeing my budget.
+
+25
+00:01:37,000 --> 00:01:40,349
+Let's disconnect and check the
+first transaction. The app
+
+26
+00:01:40,349 --> 00:01:43,697
+reads the contracts and Zama
+permissions. The two wallets
+
+27
+00:01:43,697 --> 00:01:46,674
+can read this receipt. Public
+decryption is off.
+
+28
+00:01:49,000 --> 00:01:52,446
+Here's the second transaction.
+Each asset moves an encrypted
+
+29
+00:01:52,446 --> 00:01:56,657
+amount, even if it's zero. Both
+payments show the same six
+
+30
+00:01:56,657 --> 00:01:58,954
+transfers and no public approval
+flag.
+
+31
+00:02:01,000 --> 00:02:04,903
+Someone can still link reused
+addresses, look up gas and
+
+32
+00:02:04,903 --> 00:02:08,415
+timing, and see public funding.
+Use separate wallets for
+
+33
+00:02:08,415 --> 00:02:10,757
+different clients to reduce that
+exposure.
+
+34
+00:02:13,000 --> 00:02:16,464
+Open Check Privacy to compare both
+transactions yourself.
+
+35
+00:02:16,464 --> 00:02:20,362
+Only the authorized wallets can
+reveal the demo receipts.
+
+36
+00:02:20,362 --> 00:02:22,960
+The exchange uses fixed test
+prices.

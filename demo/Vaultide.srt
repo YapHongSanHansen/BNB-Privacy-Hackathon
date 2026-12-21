@@ -1,0 +1,216 @@
+1
+00:00:01,000 --> 00:00:04,806
+A designer sends you an invoice.
+You want to prove you paid
+
+2
+00:00:04,806 --> 00:00:07,977
+it, without publishing the price
+of their work. That’s why
+
+3
+00:00:07,977 --> 00:00:08,929
+we built Vaultide.
+
+4
+00:00:13,000 --> 00:00:16,160
+You and the designer both need the
+exact amount. Someone
+
+5
+00:00:16,160 --> 00:00:19,321
+looking up your wallet on a block
+explorer doesn’t. Our
+
+6
+00:00:19,321 --> 00:00:20,901
+payment starts with that
+distinction.
+
+7
+00:00:25,000 --> 00:00:28,826
+Here’s the working app on a
+desktop browser. We’re using a
+
+8
+00:00:28,826 --> 00:00:32,653
+read only test wallet. A separate
+dry run uses the actual
+
+9
+00:00:32,653 --> 00:00:34,392
+BNB Smart Chain test network.
+
+10
+00:00:37,000 --> 00:00:40,155
+The designer opens Receive and
+shares their wallet address.
+
+11
+00:00:40,155 --> 00:00:43,662
+They don’t have to deploy a
+contract, grant spending access,
+
+12
+00:00:43,662 --> 00:00:45,765
+or set up a separate account.
+
+13
+00:00:49,000 --> 00:00:52,619
+Back on the sender’s side, a
+personal vault holds
+
+14
+00:00:52,619 --> 00:00:56,639
+confidential USDC. Only the owner
+can initiate a payment or
+
+15
+00:00:56,639 --> 00:00:57,443
+withdraw funds.
+
+16
+00:01:01,000 --> 00:01:04,883
+We start with four hundred units
+of test USDC. Minting and
+
+17
+00:01:04,883 --> 00:01:08,413
+wrapping are visible. Anyone
+watching the chain can see how
+
+18
+00:01:08,413 --> 00:01:09,472
+much went in.
+
+19
+00:01:13,000 --> 00:01:16,597
+I want twenty five dollars left
+for another bill. I enter
+
+20
+00:01:16,597 --> 00:01:19,540
+that minimum here. The browser
+encrypts it before the
+
+21
+00:01:19,540 --> 00:01:20,521
+contract checks it.
+
+22
+00:01:25,000 --> 00:01:28,094
+Now I paste the designer’s address
+and enter three hundred
+
+23
+00:01:28,094 --> 00:01:31,807
+and fifty. The amount is visible
+on my own screen while I
+
+24
+00:01:31,807 --> 00:01:32,736
+prepare the payment.
+
+25
+00:01:37,000 --> 00:01:40,484
+When I choose Encrypt and Send,
+Zama creates an encrypted
+
+26
+00:01:40,484 --> 00:01:44,316
+input and a proof. We stop at the
+wallet prompt. This
+
+27
+00:01:44,316 --> 00:01:46,058
+recording never broadcasts a
+payment.
+
+28
+00:01:49,000 --> 00:01:52,260
+The contract checks two conditions
+on encrypted values. Can
+
+29
+00:01:52,260 --> 00:01:55,883
+the balance cover this invoice?
+Would paying it leave at
+
+30
+00:01:55,883 --> 00:01:57,694
+least twenty five in reserve?
+
+31
+00:02:01,000 --> 00:02:04,235
+If the first payment succeeds,
+fifty remains. Another fifty
+
+32
+00:02:04,235 --> 00:02:07,828
+dollar bill would leave zero. The
+reserve rule would block
+
+33
+00:02:07,828 --> 00:02:10,344
+it, even though the balance looks
+sufficient.
+
+34
+00:02:13,000 --> 00:02:16,806
+A successful transaction can still
+transfer zero tokens. So
+
+35
+00:02:16,806 --> 00:02:20,188
+Vaultide takes the amount the
+token contract actually
+
+36
+00:02:20,188 --> 00:02:23,148
+returned, and creates a separate
+encrypted receipt.
+
+37
+00:02:25,000 --> 00:02:28,191
+After a live transfer, the
+designer can paste the
+
+38
+00:02:28,191 --> 00:02:31,028
+transaction hash here and
+authorize decryption. They should
+
+39
+00:02:31,028 --> 00:02:34,574
+compare the result with the
+invoice before marking it paid.
+
+40
+00:02:37,000 --> 00:02:40,717
+We checked permissions in a real
+test network dry run. Both
+
+41
+00:02:40,717 --> 00:02:43,759
+parties had access to the receipt.
+The recipient couldn’t
+
+42
+00:02:43,759 --> 00:02:45,787
+read the sender’s balance or
+reserve.
+
+43
+00:02:49,000 --> 00:02:52,352
+The test returned encrypted
+results. A funded transfer and
+
+44
+00:02:52,352 --> 00:02:55,704
+decryption by the recipient are
+still pending. That’s the
+
+45
+00:02:55,704 --> 00:02:58,311
+next step for Vaultide on BNB
+Chain.

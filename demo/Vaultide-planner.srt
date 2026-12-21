@@ -1,0 +1,43 @@
+1
+00:00:00,223 --> 00:00:04,852
+A 350 USDC bill. Only 100 USDC on hand. Can I keep my ETH?
+
+2
+00:00:04,852 --> 00:00:09,879
+CoinGecko supplies six live prices. My balances stay in this tab.
+
+3
+00:00:09,879 --> 00:00:16,032
+Using BNB and SOL leaves 48.75 of my 400 budget after the estimated fee.
+
+4
+00:00:16,032 --> 00:00:20,690
+Protecting SOL as well leaves a shortfall.
+
+5
+00:00:20,690 --> 00:00:26,428
+Even with SOL available, a 350 limit cannot cover the 1.25 fee.
+
+6
+00:00:26,428 --> 00:00:30,626
+The separate test portfolio uses fixed rates. Only the spending limits are encrypted.
+
+7
+00:00:30,626 --> 00:00:36,251
+Here I can protect assets and set a reserve before saving my rules.
+
+8
+00:00:36,251 --> 00:00:40,180
+A separate receiving vault can split incoming payments.
+
+9
+00:00:40,180 --> 00:00:45,501
+At the example rate, a 40% split keeps 300 USDC and buys $199 of test ETH.
+
+10
+00:00:45,501 --> 00:00:53,892
+Offering 80 earns 0.12 in fees. A 5% ETH drop still leaves a 3.88 loss.
+
+11
+00:00:53,892 --> 00:00:59,595
+NEAR lists supported assets. Quotes require authentication. No funds moved.
