@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Generated from apps/web by npm run build. Open this file directly in a browser. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Liquidity Lab · Vaultide</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header><div class="wrap line">
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4l15 8L31 4v6l-15 8-15-8zm0 11 15 8 15-8v6l-15 8-15-8z" fill="currentColor"/></svg>Vaultide</div>
+    <span class="label">Offline simulation</span>
+  </div></header>
+  <main class="wrap">
+    <div class="line title"><h1>Liquidity Lab</h1><button id="reset" type="button">Reset demo</button></div>
+    <nav aria-label="Scenarios">
+      <button aria-current="page" aria-controls="pay">Pay a merchant</button>
+      <button aria-controls="receive">Receive funds</button>
+      <button aria-controls="provide">Provide liquidity</button>
+      <button aria-controls="shares">LP tokens</button>
+    </nav>
+    <noscript>Enable JavaScript to run the local simulator.</noscript>
+    <section id="pay">
+      <div class="summary">
+        <svg id="waves" aria-hidden="true" viewBox="0 0 500 180" preserveAspectRatio="none"></svg>
+        <div><span>Vault balance</span><strong id="total"></strong><span id="plp"></span></div>
+        <div><span>Budget left</span><strong id="remaining"></strong><span id="limit"></span></div>
+      </div>
+      <div class="columns">
+        <article>
+          <div class="line"><h2>Vault holdings</h2><button id="setup">Edit vault</button></div>
+          <p>Assets are used in the order shown.</p>
+          <table><thead><tr><th>Asset</th><th>Rule</th><th>Balance</th></tr></thead><tbody id="holdings"></tbody></table>
+        </article>
+        <article>
+          <div class="line"><h2>Agent request</h2><span id="auth" class="label"></span></div>
+          <p>Pay a single approved merchant in test USDC.</p>
+          <form id="invoice" autocomplete="off">
+            <label for="merchant">Merchant</label>
+            <select id="merchant"><option value="approved">Harbor Supply</option><option value="other">Other merchant · unapproved</option></select>
+            <label for="amount">Invoice amount</label>
+            <div class="field"><input id="amount" inputmode="decimal" maxlength="12" required value="350" aria-describedby="error"><b>USDC</b></div>
+            <p id="error" class="bad" role="alert"></p>
+            <button class="primary" id="send">Simulate payment <span aria-hidden="true">→</span></button>
+            <p id="feedback" role="status">A 0.5% fee applies only to the converted amount.</p>
+          </form>
+        </article>
+      </div>
+      <article id="history">
+        <div class="line"><h2>Payment history</h2><span class="label">This period</span></div>
+        <div id="records"><p>Submit an invoice to see its funding and receipt.</p></div>
+      </article>
+    </section>
+    <section id="receive" hidden>
+      <article><h2>Receive funds</h2><p>Split a confirmed 500 USDC payment. The simulated exchange takes 0.5% of the converted portion.</p>
+      <label for="split">Convert to ETH <output id="splitValue"></output></label>
+      <input id="split" type="range" min="0" max="100" value="40">
+      <div class="figures" id="received" aria-live="polite"></div></article>
+    </section>
+    <section id="provide" hidden>
+      <article><h2>Provide liquidity</h2><p>Offer 80 of your 100 USDC for ETH, keeping 20 USDC in reserve. This example assumes a full fill and zero execution costs.</p>
+      <label for="move">ETH price change <output id="moveValue"></output></label>
+      <input id="move" type="range" min="-100" max="100" value="-5">
+      <div class="figures" id="comparison" aria-live="polite"></div></article>
+    </section>
+    <section id="shares" hidden>
+      <article><h2>LP tokens</h2><p>Alice brings $10,000 in crypto. Bob brings $10,000 in USDC. Compare equal ownership in one pool with separate vaults.</p>
+      <label for="drop">Crypto price drop <output id="dropValue"></output></label>
+      <input id="drop" type="range" min="0" max="100" value="50">
+      <div class="figures" id="isolation" aria-live="polite"></div></article>
+    </section>
+    <footer>Simulated balances and receipts only. All data stays in plaintext in this tab. Refresh to reset. No wallet or blockchain connection.</footer>
+  </main>
+  <dialog id="editor" aria-labelledby="dialogTitle">
+    <form id="settings" autocomplete="off">
+      <div class="line"><h2 id="dialogTitle">Vault settings</h2><button type="button" id="cancel">Cancel</button></div>
+      <p>Raise a balance to deposit or lower it to withdraw. Changes keep this period’s spending and receipts.</p>
+      <div id="deposits"></div>
+      <label for="budget">Period budget (USD)</label><input id="budget" aria-describedby="configError" inputmode="decimal" maxlength="12" required>
+      <label class="check"><input id="authorized" type="checkbox"> Authorize the agent to pay Harbor Supply</label>
+      <p role="alert" class="bad" id="configError"></p>
+      <button class="primary">Save vault</button>
+    </form>
+  </dialog>
+  <dialog id="proof" aria-labelledby="receiptTitle">
+    <div class="line"><h2 id="receiptTitle">Merchant receipt</h2><button id="close">Close</button></div>
+    <div id="details"></div>
+  </dialog>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

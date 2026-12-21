@@ -1,0 +1,6 @@
+.dex { min-width:0; overflow-wrap:anywhere; }
+.dex fieldset { border:0; padding:0; min-width:0; margin:0; }
+.dex label { display:block; margin-bottom:.75rem; }
+.dex :is(input,select) { box-sizing:border-box; display:block; width:100%; }
+.dex button { margin:0 .3rem .5rem 0; }
+.dex [data-terms] { white-space:pre-line; line-height:1.6; font-variant-numeric:tabular-nums; }

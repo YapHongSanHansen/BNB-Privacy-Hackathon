@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vaultide · Private payments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="wrap line">
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 4l15 8L31 4v6l-15 8-15-8zm0 11 15 8 15-8v6l-15 8-15-8z" fill="currentColor"/></svg>Vaultide</div>
+    <button id="connect">Connect wallet</button>
+  </div></header>
+  <main class="wrap">
+    <div class="tools" role="group" aria-label="Vaultide">
+      <button data-tool="payments" aria-pressed="true">Payments</button>
+      <button data-tool="privacy" aria-pressed="false">Check privacy</button>
+      <button data-tool="publicTools" aria-pressed="false">Public tools ↗</button>
+    </div>
+    <p id="toolMessage" role="status" aria-live="polite"></p>
+    <div id="payments"></div>
+    <div id="privacy" class="tool" hidden></div>
+    <section id="publicTools" class="tool" hidden>
+      <h1>Public testnet tools</h1>
+      <p class="pitch">These tools use separate wallets or contracts. Their amounts and addresses are visible onchain. They cannot spend your private vault’s tokens.</p>
+      <details><summary>Market prices and estimates</summary>
+        <article id="send"><label for="amount">Estimated USDC due</label><input id="amount" inputmode="decimal" autocomplete="off">
+          <button type="button" id="marketToggle" aria-expanded="false" aria-controls="planner">Explore multi-asset funding <span>↓</span></button>
+          <div id="planner" hidden>
+            <div class="line"><h2>Funding estimate</h2><button id="refreshPrices" type="button">Refresh</button></div>
+            <p>Enter available units after reserves and commitments. Balances stay in this tab. CoinGecko prices are for planning only. Private payments use separate fixed-value test assets.</p>
+            <p id="marketStatus" role="status"></p>
+            <label for="fundingOrder">After available USDC, use</label>
+            <select id="fundingOrder"></select>
+            <div id="prices"></div>
+            <label for="budget">Maximum debit in USDC · optional</label>
+            <input id="budget" inputmode="decimal" placeholder="No limit" autocomplete="off">
+            <div class="ticket" id="estimate" aria-live="polite"></div>
+            <p>Indicative prices from <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko ↗</a>. Assumes a 0.5% conversion fee. Excludes gas and slippage. This estimate cannot execute trades or change the vault’s rules.</p>
+          </div>
+
+        </article>
+      </details>
+      <details><summary>PancakeSwap · Public swap</summary><div id="dex"></div></details>
+      <details><summary>Receive and provide liquidity · Public test assets</summary><div id="allocation"></div></details>
+      <details><summary>Cross-chain tools</summary><div id="routes"><div id="bridge"></div><div id="near"></div></div></details>
+    </section>
+    <footer>BSC testnet · Test assets only. Zama encrypts amounts. Wallet addresses, counterparties, gas and timing remain public. Use separate wallets per client to reduce address reuse.</footer>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+﻿.bridge {margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+.bridge fieldset {display:grid;gap:12px;margin:18px 0}
+.bridge [data-quote],.bridge [role=status] {white-space:pre-line;overflow-wrap:anywhere}
+.bridge [data-links] a {display:inline-block;margin:8px 16px 8px 0}

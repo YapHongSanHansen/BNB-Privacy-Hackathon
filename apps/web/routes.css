@@ -1,0 +1,5 @@
+.nearRoutes { min-width: 0; overflow-wrap: anywhere; }
+.nearRoutes fieldset { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
+.nearRoutes label { display: block; margin-bottom: .75rem; }
+.nearRoutes :is(select,input) { display: block; width: 100%; min-width: 0; box-sizing: border-box; margin-top: .3rem; text-overflow: ellipsis; }
+.nearRoutes [role=status] { white-space: pre-line; line-height: 1.65; }

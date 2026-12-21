@@ -1,0 +1,48 @@
+﻿.hidden-pay{--hp-green:#a7e8c9;--hp-deep:#132e26;--hp-border:light-dark(#d8e0da,#3b4640);--hp-soft:light-dark(#f4f7f1,#1a2821);padding:36px 0 12px}
+.hidden-pay .hp-intro{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-bottom:32px}
+.hidden-pay .hp-kicker{font-size:11px;font-weight:750;letter-spacing:.14em;color:light-dark(#42705d,#90c1a8);display:block;margin-bottom:10px}
+.hidden-pay .hp-intro h1{font-size:clamp(38px,5.8vw,58px);line-height:1.04;letter-spacing:-.055em;font-weight:650}
+.hidden-pay .hp-intro p{max-width:465px;margin-top:14px;color:var(--muted);font-size:16px}
+.hidden-pay .hp-mark{display:grid;place-items:center;width:124px;height:124px;flex-shrink:0;background:var(--hp-deep);border-radius:42%;transform:rotate(-12deg);box-shadow:inset 0 0 0 12px #26473a;color:var(--hp-green)}
+.hidden-pay .hp-mark span{font-size:64px;font-weight:600;transform:rotate(12deg);line-height:1}
+.hidden-pay .hp-nav{display:flex;gap:6px;margin-bottom:18px;padding:5px;border:1px solid var(--hp-border);border-radius:14px;background:var(--hp-soft)}
+.hidden-pay .hp-nav button{flex:1;color:var(--muted);padding:10px;border:0;border-radius:10px;min-height:44px}
+.hidden-pay .hp-nav button[aria-current]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #0002}
+.hidden-pay .hp-status{margin:0 0 16px;padding:9px 12px;border-left:3px solid #70aa8b;color:var(--muted);font-size:13px;background:var(--hp-soft);border-radius:0 6px 6px 0;overflow-wrap:anywhere}
+.hidden-pay .hp-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;align-items:start}
+.hidden-pay article{border:1px solid var(--hp-border);border-radius:18px;padding:24px}
+.hidden-pay .hp-surface{background:var(--hp-soft)}
+.hidden-pay .hp-amount{display:flex;align-items:center;border:1px solid var(--hp-border);border-radius:12px;padding-right:14px;min-height:72px}
+.hidden-pay .hp-amount input{font-size:28px;letter-spacing:-.03em;font-weight:600;border:0;background:transparent}
+.hidden-pay .hp-amount b{font-size:13px;color:var(--muted)}
+.hidden-pay .primary{background:var(--hp-deep);color:#eafff4;min-height:50px;border-radius:11px}
+.hidden-pay .primary:hover{background:#264d3b}
+.hidden-pay .hp-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hidden-pay .hp-private{display:grid;gap:7px;padding:18px 0}
+.hidden-pay .hp-private span{font-size:12px;color:var(--muted)}
+.hidden-pay .hp-private strong{font-size:25px;letter-spacing:.02em;font-weight:500;margin-bottom:10px}
+.hidden-pay .hp-rule{border-top:1px solid var(--hp-border);margin-top:18px;padding-top:16px}
+.hidden-pay .hp-rule b{font-size:13px}
+.hidden-pay pre.hp-result{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 inherit;background:var(--hp-soft);border:1px solid var(--hp-border);padding:14px;border-radius:12px}
+.hidden-pay .hp-note{margin:22px 0;color:var(--muted);font-size:12px;line-height:1.6}
+.hidden-pay .hp-step{padding-left:20px;color:var(--muted);font-size:14px}
+.hidden-pay .hp-step li{margin:16px 0}
+.hidden-pay .hp-overview{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--hp-deep);color:white;border:0;margin-bottom:18px}
+.hidden-pay .hp-overview div{display:grid;gap:5px}
+.hidden-pay .hp-overview span,.hidden-pay .hp-overview small{font-size:12px;color:#a9c6b9}
+.hidden-pay .hp-overview strong{font-size:clamp(24px,3vw,35px);font-weight:550;letter-spacing:-.04em}
+.hidden-pay .hp-overview button{background:var(--hp-green);color:#132e26;border:0}
+.hidden-pay .hp-assets-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.hidden-pay .hp-holdings{margin-top:12px}
+.hidden-pay .hp-asset{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--hp-border);padding:12px 0}
+.hidden-pay .hp-icon{width:34px;height:34px;border-radius:50%;background:var(--hp-soft);border:1px solid var(--hp-border);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.hidden-pay .hp-asset div{min-width:0;flex:1;display:grid;gap:1px}
+.hidden-pay .hp-asset b{font-size:14px}
+.hidden-pay .hp-asset small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.hidden-pay .hp-keep,.hidden-pay .hp-choice{display:flex;gap:6px;align-items:center;font-size:12px;margin:8px 0}
+.hidden-pay input[type="checkbox"]{width:18px;min-height:18px}
+.hidden-pay details{margin-top:18px;border-top:1px solid var(--hp-border);padding-top:12px}
+.hidden-pay details summary{cursor:pointer;font-weight:600;font-size:13px}
+.hidden-pay details button{margin-top:12px}
+.hidden-pay [hidden]{display:none!important}
+@media(max-width:650px){.hidden-pay{padding-top:24px}.hidden-pay .hp-intro{align-items:flex-start}.hidden-pay .hp-mark{width:60px;height:60px;box-shadow:inset 0 0 0 6px #26473a}.hidden-pay .hp-mark span{font-size:30px}.hidden-pay .hp-grid,.hidden-pay .hp-assets-grid{grid-template-columns:1fr}.hidden-pay .hp-overview{flex-wrap:wrap}.hidden-pay .hp-nav button{font-size:12px;padding:8px 4px}.hidden-pay article{padding:18px}}

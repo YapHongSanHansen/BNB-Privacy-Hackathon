@@ -1,0 +1,35 @@
+.tools {width:100%;border-bottom:1px solid var(--line);gap:6px;display:flex;flex-wrap:wrap;padding:0 0 12px}
+.tools button {padding:9px 16px;min-height:40px;flex:0 0 auto;font-size:14px}
+.tools button:last-child {margin-left:auto}
+#publicTools details {padding:16px 20px;margin-block:15px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+#publicTools details>summary {font-size:18px}
+#publicTools details[open]>summary {border-bottom:1px solid var(--line);margin-bottom:18px}
+#publicTools #routes {border:0;padding:0}
+#publicTools .pitch {max-width:60ch}
+#toolMessage {overflow-wrap:anywhere}
+.privacyHero{background:radial-gradient(ellipse at 91% 120%,#166c5b 0%,transparent 60%),linear-gradient(118deg,#091b20,#133636);color:white;padding:30px 36px;border-radius:20px}
+.privacyHero .line{font-size:11px;letter-spacing:1.4px;color:#a5e0cb;font-weight:650;flex-wrap:wrap}
+.privacyHero h1{margin:22px 0 12px;font-size:clamp(30px,4.5vw,46px)}
+.privacyHero p{color:#d7e8e3;max-width:570px;line-height:1.55;margin-bottom:20px}
+.privacyHero button{background:#c0f3db;color:#0b3128;border:none;margin:0 15px 0 0;padding:12px 18px}
+.privacyHero a{color:#def6ed;font-size:14px}
+#privacy table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+#privacy th,#privacy td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:center}
+#privacy th:first-child,#privacy td:first-child{text-align:left}
+#privacy th{font-size:12px;color:var(--muted)}
+#privacy td.access{font-weight:650;color:var(--positive)}
+.cipherRow{border-bottom:1px solid var(--line);padding:15px 0}
+.cipherRow a{margin:0;font-size:14px}
+.cipherRow code{overflow-wrap:anywhere;display:block;font-size:13px;line-height:1.6;padding:7px 10px;margin-top:5px;border-radius:8px;background:var(--soft)}
+#checkState{margin:16px 0;font-weight:500;font-size:14px}
+#revealDemo{margin-top:15px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+#privacy summary{font-size:16px;font-weight:620}#revealDemo p{margin:10px 0 14px}
+#privacy article h2{line-height:1.25}
+@media(max-width:760px){.tools{display:flex;gap:3px}.tools button{font-size:12px;padding:6px}.privacyHero{padding:22px}#privacy table{font-size:12px}#privacy th,#privacy td{padding:8px 3px}#privacy .columns{grid-template-columns:1fr}}
+#privacy #checkState {overflow-wrap:anywhere}
+#privacy .proofControls {display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#privacy #hpPublicHash {background:#153335;color:#fff;border:1px solid #58847b;border-radius:9px}
+#privacy .cipherRow code{font-size:12px}
+#privacy .line {flex-wrap:wrap}
+#privacy .privacyHero button{margin-top:10px}
+#privacy .privacyHero input::placeholder{color:#b7cac5}
