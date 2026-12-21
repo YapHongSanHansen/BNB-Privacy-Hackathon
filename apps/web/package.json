@@ -1,0 +1,15 @@
+{
+  "name": "@vaultide/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test:browser": "node test-browser.mjs",
+    "reference": "node reference/build.mjs",
+    "test:reference": "node reference/test-browser.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1"
+  }
+}

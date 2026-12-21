@@ -1,0 +1,57 @@
+{
+  "name": "vaultide",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs apps/web/*.test.ts packages/core/test/*.test.ts apps/agent/test/*.test.ts",
+    "build": "npm run compile && npm run build --workspace @vaultide/web",
+    "typecheck": "tsc --noEmit",
+    "compile": "node scripts/compile.mjs && node scripts/compile-v2.mjs && node scripts/compile-allocation.mjs && node scripts/compile-confidential.mjs && node scripts/compile-hidden.mjs",
+    "probe:testnet": "node scripts/probe.mjs",
+    "test:contracts": "npm run compile && node scripts/test-contracts.mjs",
+    "demo:hidden": "node scripts/hidden-testnet.mjs send",
+    "verify:hidden": "node scripts/hidden-testnet.mjs verify",
+    "check:hidden": "node scripts/check-hidden.mjs",
+    "demo:confidential": "node scripts/confidential-testnet.mjs send",
+    "verify:confidential": "node scripts/confidential-testnet.mjs verify",
+    "verify:allocation": "node scripts/allocation-testnet.mjs verify",
+    "probe:dex": "node scripts/probe-dex.mjs",
+    "stage:web": "node scripts/stage-web.mjs",
+    "prices": "node scripts/prices.mjs",
+    "wallets": "node scripts/wallets.mjs",
+    "preflight": "npm run compile && node scripts/testnet.mjs check",
+    "deploy:testnet": "npm run compile && node scripts/testnet.mjs deploy",
+    "deploy:portfolio": "node scripts/portfolio-testnet.mjs deploy",
+    "verify:portfolio": "node scripts/portfolio-testnet.mjs verify",
+    "demo:portfolio": "node scripts/portfolio-demo.mjs send",
+    "verify:portfolio-payments": "node scripts/portfolio-demo.mjs verify",
+    "demo:testnet": "node scripts/demo-testnet.mjs send",
+    "verify:testnet": "node scripts/demo-testnet.mjs verify",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "reference": "node apps/agent/reference/demo.ts",
+    "test:browser": "npm run test:browser --workspace @vaultide/web"
+  },
+  "devDependencies": {
+    "@ethereumjs/block": "10.2.0",
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@ethereumjs/vm": "10.2.0",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.14.9",
+    "@openzeppelin/contracts": "5.6.1",
+    "@zama-fhe/sdk": "3.9.2",
+    "ethers": "6.17.0",
+    "solc": "0.8.30"
+  }
+}
