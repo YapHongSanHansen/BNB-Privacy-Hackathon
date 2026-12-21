@@ -1,0 +1,11 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "address": "0xD967FAA25423AD98f653B43A45EFbA96e494e34f",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "transaction": "0x0420da18c18b4b534e5915d03e8f83aaa03dbc83cca720eb00b93025ee27c8cb",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "status": "confirmed",
+  "block": 149211524
+}

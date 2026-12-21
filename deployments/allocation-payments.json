@@ -1,0 +1,111 @@
+{
+  "chainId": 97,
+  "network": "BSC testnet",
+  "label": "Public mock tokens; fictional fixed 2000 test USDC/ETH rate",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "payer": "0x58708468cD6A0977Eb294049BF79DBe08aC76da0",
+  "vault": "0x0247Bc7F2cF853aF7608D8d3694eb610bbca673A",
+  "deadline": 1797711930,
+  "requestId": "0xaaabfc426229d57f5058cdefcd554eb7272eac00b166cfcbf0f746477563e6bb",
+  "transactions": {
+    "deploy": {
+      "hash": "0x2aaecebf073421e1f7c16bc190bef7f455936d94b5dd876322cf1ce38aa085c2",
+      "status": "confirmed",
+      "block": 149257045,
+      "feeWei": "255489000000000"
+    },
+    "setSplit": {
+      "hash": "0x532cd4a035c29a0e5998e91fe9fe56eb238b010931ae65e9b0de2bf0cf86c696",
+      "status": "confirmed",
+      "block": 149257058,
+      "feeWei": "4391000000000"
+    },
+    "mintExchangeEth": {
+      "hash": "0x30304d436b555ea6c0fec5694c0f33e2c1a11eb23b523f89dd43bc48b5f70d44",
+      "status": "confirmed",
+      "block": 149257066,
+      "feeWei": "6763700000000"
+    },
+    "seedExchange": {
+      "hash": "0x5a5e0e55e6bfe5292ee83444a8345a2a633198974bdbc82a7dde053fa995be35",
+      "status": "confirmed",
+      "block": 149257076,
+      "feeWei": "4642600000000"
+    },
+    "mintPayerUsdc": {
+      "hash": "0xbef37ab9238e397ed3ad7c980f108d90a4c6e8555ff5f836971e4792268944fb",
+      "status": "confirmed",
+      "block": 149257086,
+      "feeWei": "6764900000000"
+    },
+    "approveInvoice": {
+      "hash": "0x6dae5a44b85dd1e469344af0dae3d12e830448206bc9be6d856e3e15e8afed1a",
+      "status": "confirmed",
+      "block": 149257097,
+      "feeWei": "4592100000000"
+    },
+    "receive500": {
+      "hash": "0xf1209246aef71c844aa98c022b34d33643bc625e3203065a4641233382885e8f",
+      "status": "confirmed",
+      "block": 149257107,
+      "feeWei": "20802800000000"
+    },
+    "offer80": {
+      "hash": "0xb8b80238e9bef5be8ea92c6ba8f0c68d8e627e47be8898476dc3c76de47bd6cd",
+      "status": "confirmed",
+      "block": 149257119,
+      "feeWei": "13725800000000"
+    },
+    "mintPayerEth": {
+      "hash": "0xe9897f726e9169c1a2321968236aba9e3785b8d9488a6e66f8fbd0f6472eff1a",
+      "status": "confirmed",
+      "block": 149257130,
+      "feeWei": "5052500000000"
+    },
+    "approveFillEth": {
+      "hash": "0xc259f53a9e2dfc59d668b797c3fe878189203e7212033ea85d8d461927a86225",
+      "status": "confirmed",
+      "block": 149257137,
+      "feeWei": "4590900000000"
+    },
+    "approveFillFee": {
+      "hash": "0xcc4a8147f5512c00a63624c1ec5a8738c06772b7dcac89ff9058de43b0307905",
+      "status": "confirmed",
+      "block": 149257147,
+      "feeWei": "4592100000000"
+    },
+    "fill80": {
+      "hash": "0x2049a5892e6c6869ee758854f8d134a5e30751d5bad90aae8bcbaea10517e388",
+      "status": "confirmed",
+      "block": 149257157,
+      "feeWei": "8459400000000"
+    }
+  },
+  "tokens": {
+    "usdc": "0x343289A9C7649D3Ae97ABFDBa0d4d342e16B5Ffb",
+    "eth": "0xEd2b63712f010a1cCDC78644556128D904F47e97",
+    "exchange": "0x54D0872107996B3961DF0Ba0bf6f02685dc50561"
+  },
+  "totalFeeWei": "339866800000000",
+  "checks": {
+    "receive": {
+      "inputUsdc": "500",
+      "keptUsdc": "300",
+      "ethReceived": "0.0995",
+      "feeUsdc": "1"
+    },
+    "provide": {
+      "reservedUsdc": "80",
+      "floorUsdc": "20",
+      "minimumFeeBps": 15,
+      "ethReceived": "0.04",
+      "feeUsdc": "0.12",
+      "paidUsdc": "80",
+      "finalUsdc": "220.12",
+      "finalEth": "0.1395",
+      "remainingCommittedUsdc": "0"
+    },
+    "tokenTransfersAndBalancesVerified": true,
+    "allowancesConsumed": true
+  }
+}

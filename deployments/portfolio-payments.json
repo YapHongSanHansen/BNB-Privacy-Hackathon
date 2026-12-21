@@ -1,0 +1,51 @@
+{
+  "chainId": 97,
+  "vault": "0xDdFED44aaEe35910Eb43515cda8d0eF1D61A2a9f",
+  "recipient": "0x58708468cD6A0977Eb294049BF79DBe08aC76da0",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "transactions": {
+    "fund": {
+      "hash": "0x33e4ccd24783babe69468a0fa984d6da1ddc683715f942cd6fa123958593ee19",
+      "status": "confirmed",
+      "block": 149224642,
+      "feeWei": "44339300000000"
+    },
+    "policy": {
+      "hash": "0xe3ae92821e66db3bd6fa2e7cb3379cb9c19a9a827f1828da91bd3bf199ef5dac",
+      "status": "confirmed",
+      "block": 149224679,
+      "feeWei": "44860200000000"
+    },
+    "firstRequest": {
+      "hash": "0xf9a173acdb437e1754fa6892dbdb180e086da9c6dcd03bed6e5fb057f4c49790",
+      "status": "confirmed",
+      "block": 149224691,
+      "feeWei": "37379800000000"
+    },
+    "firstResult": {
+      "hash": "0xa4e2ed06e5f4947ce5f3e08eade9bd49f57e1bb471f3c71bc03ed337460ccdac",
+      "status": "confirmed",
+      "block": 149224710,
+      "feeWei": "70084400000000",
+      "reference": "0x223c895c69e0bfce661ac9b1ee5f5176e99b56c7854c8f75366dd0d353929729",
+      "outcome": "settled",
+      "receivedUnits": "350000000"
+    },
+    "secondRequest": {
+      "hash": "0xa9e2d79fa1ec106c82ce49e1807f4f101a9235b21894581f2c30036243f2fa16",
+      "status": "confirmed",
+      "block": 149224733,
+      "feeWei": "37172200000000"
+    },
+    "secondResult": {
+      "hash": "0x09a561810c63fad32b43eab40bc5a936b142a032a1c99bce56ebc703fb3c5d52",
+      "status": "confirmed",
+      "block": 149224747,
+      "feeWei": "41808900000000",
+      "reference": "0x91e0f010d20888fbcba0cc413a6f188f6b607d48dc14bf380d2a7d68c3d307d1",
+      "outcome": "declined",
+      "receivedUnits": "0"
+    }
+  },
+  "totalFeeWei": "275644800000000"
+}

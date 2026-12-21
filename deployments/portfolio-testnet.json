@@ -1,0 +1,42 @@
+{
+  "chainId": 97,
+  "network": "BSC testnet",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "contracts": {
+    "PortfolioExchange": {
+      "address": "0xb0b87E2D61F5DE9bfA6AAF8E137DbD078EDdf8e4",
+      "transaction": "0x9ac2c7f9d65dc78b7f3b44a35249934aa1ffcbe87541d5f2ab17b42967840cc4",
+      "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+      "status": "confirmed",
+      "block": 149224129,
+      "feeWei": "292122100000000"
+    },
+    "PortfolioVault": {
+      "address": "0xDdFED44aaEe35910Eb43515cda8d0eF1D61A2a9f",
+      "transaction": "0x7d455e1a8d3e31badf3341e172499ded2c0d793494a829b74aa89b80973dc8e0",
+      "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+      "status": "confirmed",
+      "block": 149224141,
+      "feeWei": "350011800000000"
+    },
+    "AllocationVault": {
+      "address": "0x2A10B150321D53e07F42A6214a2CD98880D37582",
+      "transaction": "0x9b6b0fbc39f845ff6144ba92b309182e8bc8f5ee05124f5967d454b6b22a6d90",
+      "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+      "status": "confirmed",
+      "block": 149224153,
+      "feeWei": "255489000000000"
+    }
+  },
+  "tokens": {
+    "vUSDC": "0xdd954BEA44b5BF9aDE884265333F4D47a41FCC8b",
+    "vBNB": "0xB4015026D2F75D2e7b1b147111770220cDD99dAA",
+    "vSOL": "0xa1a27EfC03186E3a26775a5E52796575321E00dd",
+    "vETH": "0x2E8726f8460C55E2363703a0F1E67813A9B96b54",
+    "vNVDA": "0x6FbAFF425C53F2450c6E0ee67d5D2A9AfDd26d9E",
+    "vtUSDC": "0x68C2e9027Be39a61BbD7A612f3DB896FA87dEA02",
+    "vtETH": "0x0C32E4945dDa7F32F14c0683043b303a3062d749"
+  },
+  "allocationExchange": "0xc9425335980b59f4bA28bB0b04f15de825050813",
+  "totalFeeWei": "897622900000000"
+}

@@ -1,0 +1,56 @@
+{
+  "chainId": 97,
+  "vault": "0xD967FAA25423AD98f653B43A45EFbA96e494e34f",
+  "owner": "0x074b2690c3eC00dD046bC1AB4b04AC44d8310b1c",
+  "recipient": "0x58708468cD6A0977Eb294049BF79DBe08aC76da0",
+  "transactions": {
+    "mint": {
+      "hash": "0xc947163ebac4c4d360f085f7151d6c059629cb6226a34349a45267c035198722",
+      "status": "confirmed",
+      "block": 149211558,
+      "feeWei": "5256300000000"
+    },
+    "approve": {
+      "hash": "0xbce74fbb21e6d16ae17e226565c752afed64137c09acfa1f41e75a5c3cab243c",
+      "status": "confirmed",
+      "block": 149211580,
+      "feeWei": "4689200000000"
+    },
+    "wrap": {
+      "hash": "0x194006d882769d891bbf89352f04550a485ebf655d1bcbab043c0bf585f6b5fd",
+      "status": "confirmed",
+      "block": 149211602,
+      "feeWei": "37696100000000"
+    },
+    "snapshot": {
+      "hash": "0xe2b7aa72db3195eac879525062e3a087eb7c71baefee12dfa8cbbd50f54bcd5b",
+      "status": "confirmed",
+      "block": 149211614,
+      "feeWei": "16768300000000"
+    },
+    "reserve": {
+      "hash": "0xf82a2bb92283608f243c7c19716811d293bc518c208564ecfad9b9b053d19ca2",
+      "status": "confirmed",
+      "block": 149211681,
+      "feeWei": "30899600000000"
+    },
+    "first": {
+      "hash": "0x9413cd945b110f4e969f4b13456aa7123948b546ddfe449eabc0dc3c9f66169d",
+      "status": "confirmed",
+      "block": 149211720,
+      "feeWei": "93231800000000"
+    },
+    "second": {
+      "hash": "0x16ef6234db1cc3cc3cd5d37cd099320a435f91ddc21b17141c394c6b7b30b010",
+      "status": "confirmed",
+      "block": 149211773,
+      "feeWei": "90690500000000"
+    }
+  },
+  "checks": [
+    "Both wallets decrypted both token receipts",
+    "First paid in full",
+    "Second transferred zero",
+    "Owner balance and reserve verified"
+  ]
+}
