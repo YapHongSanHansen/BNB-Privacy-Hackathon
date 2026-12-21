@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title desc">
+  <title id="title">Vaultide payment example</title>
+  <desc id="desc">A two-thousand-dollar personal vault uses 100 USDC and converts $150 of BNB and $101.25 of SOL. A merchant receives 350 USDC after a $1.25 fee.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".13"/></pattern>
+    <path id="plate" d="M-92 0 0-44 92 0 0 44Z" stroke="#eee" stroke-width="1.5" fill="#171717"/>
+  </defs>
+  <rect width="1120" height="320" rx="20" fill="#151515"/>
+  <rect width="1120" height="320" rx="20" fill="url(#grid)"/>
+  <g fill="none" stroke="#bbb" stroke-width="2">
+    <path d="M295 76H340C404 76 379 164 453 164H790M295 164H453M295 252H340C404 252 379 164 453 164M778 155l12 9-12 9"/>
+  </g>
+  <g transform="translate(550 160)">
+    <use href="#plate" y="40"/><use href="#plate" y="20"/><use href="#plate"/><use href="#plate" y="-20"/><use href="#plate" y="-40"/>
+    <path d="m-36-44 36 17 36-17M-36-54l36 17 36-17" stroke="#fff" stroke-width="5" fill="none"/>
+  </g>
+  <g font-family="Arial,sans-serif" fill="#fff">
+    <g font-size="16" letter-spacing="3" fill="#ccc"><text x="52" y="39">FUNDING</text><text x="550" y="39" text-anchor="middle">PERSONAL VAULT</text><text x="826" y="122">MERCHANT</text></g>
+    <g font-size="26" font-weight="bold"><text x="52" y="85">100 USDC</text><text x="52" y="173">$150 BNB</text><text x="52" y="261">$101.25 SOL</text><text x="550" y="290" text-anchor="middle">$2,000.00</text></g>
+    <text x="826" y="179" font-size="44" font-weight="bold">350 USDC</text>
+    <text x="826" y="216" font-size="19" fill="#ccc">$1.25 fee from vault</text>
+  </g>
+</svg>

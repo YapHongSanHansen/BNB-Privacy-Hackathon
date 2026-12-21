@@ -1,193 +1,73 @@
-<p align="center">
-  <img src="./docs/vaultide.svg" width="100%" alt="A personal vault combines funds from a $2,000 wallet to pay a merchant 350 USDC." />
-</p>
+# Vaultide
 
-<h1 align="center">Vaultide</h1>
+**Pay a freelancer without showing them your portfolio.** The recipient can verify the confidential USDC that arrived. Your holdings, the assets you sold, your fee and your spending budget stay private inside one Zama-powered vault on BSC testnet.
 
-<p align="center"><strong>A personal liquidity pool for your AI agent</strong></p>
+[Watch the two-wallet demo](./demo/Vaultide-hidden-portfolio.mp4) · [English captions](./demo/Vaultide-hidden-portfolio.srt) · [Deployment and transactions](./deployments/hidden-testnet.json) · [Vault on BscScan](https://testnet.bscscan.com/address/0x1C41645617903ee7906Ec2eb092EF52bDEb04047) · [Test exchange](https://testnet.bscscan.com/address/0x796d8c87A819B5030B4A2Dd13EB6f19E638C5335)
 
-<p align="center"><em>“Pay this invoice. Keep my ETH. Stay under $400.”</em></p>
+## Try the public check first
 
-<p align="center">
-  <a href="#quick-start">Try the simulator</a> ·
-  <a href="#how-it-works">Follow a payment</a> ·
-  <a href="./AGENTS.md">Build guide</a>
-</p>
+Run the app locally and open **Check privacy**. Select **Example 1** and then **Example 2** without connecting a wallet. Compare the six transfer handles and the Zama permissions table. Both transactions confirmed. Confirmation alone does not prove payment.
 
-> **Project status** · [Liquidity Lab](./liquidity-lab.html) is a working offline simulator. The agent, encrypted vault and onchain payments are planned.
+| BSC testnet transaction | Bill | Recipient decrypted | Sender debit | Budget left |
+| --- | ---: | ---: | ---: | ---: |
+| [Block 149366936](https://testnet.bscscan.com/tx/0xf2c4fe395a3b5edaaff831037cd004e116abe58df48e3e1e356df6196abf063f) | 350 | 350 cUSDC | 351.25 | 48.75 |
+| [Block 149367025](https://testnet.bscscan.com/tx/0xaee54a8f90813b6dbd4579c082408ee220fb81695e9d85f4670e187dde461974) | 50 | 0 cUSDC | 0 | 48.75 |
 
----
+These test amounts are disclosed here and in the video on purpose. The script sent both payments. The recording reopens the transactions and decrypts the actual receipts with the two authorized wallets. Network waits are shortened.
 
-## Table of Contents
+The owner started with 2,000 test dollars and a 400 budget. The first bill used 100 cUSDC, 150 of test BNB and 101.25 of test SOL. That includes the 1.25 fee on the 250 shortfall. The vault kept all 800 of test ETH and 400 of test stock. The remaining portfolio and personal shares were both 1,648.75. The next bill exceeded the remaining budget. No further token debit or conversion fee occurred. Both calls cost testnet gas.
 
-- [The Problem](#the-problem)
-- [The Solution](#the-solution)
-- [Core Features](#core-features)
-  - [Pay from multiple assets](#pay-from-multiple-assets)
-  - [Choose what you receive](#choose-what-you-receive)
-  - [Provide liquidity](#provide-liquidity)
-- [Why a personal LP token?](#why-a-personal-lp-token)
-- [Technical Challenges](#technical-challenges)
-- [Tech Stack](#tech-stack)
-- [Quick Start](#quick-start)
+## Run locally
 
----
+Tested with Node 24.15.0, npm 11.13.0, Solidity 0.8.30 (Cancun, via IR, optimizer 200), `@fhevm/solidity` 0.14.9, `@zama-fhe/sdk` 3.9.2 and ethers 6.17.0. Use the root lockfile.
 
-## The Problem
+```sh
+npm ci
+npm run build
+node scripts/serve.mjs
+```
 
-You have **$2,000 in your wallet**. A supplier sends you an invoice for **350 USDC**. You ask your agent to pay it.
+Open [localhost](http://127.0.0.1:4173/). The public checker uses BSC testnet RPC. Wallet operations use an injected wallet on chain 97 and Zama's relayer. The browser never needs a private key pasted into the app. The fixed-rate payment flow does not require CoinGecko.
 
-You have 100 USDC.
+### Pay with two disposable test wallets
 
-The rest is in BNB, SOL, ETH and tokenized NVIDIA. Now you have to decide what to sell, check the price, make the swap and come back to pay the invoice. If your agent needs to do this again tomorrow, how much of that decision are you comfortable handing over?
+1. **Recipient** — Connect BSC testnet, open **Payments → Request**, create an invoice and share the link privately. The URL fragment contains the amount, a random reference and the recipient address. Anyone with the link can read it. Confirm the details with your counterparty.
+2. **Sender** — In a separate browser profile, connect a wallet with test BNB for gas. Under **My assets**, create a personal vault or load your saved address. Creation deploys four confidential test tokens, then the vault and its dedicated exchange. Record the vault address.
+3. **Fund and protect** — Fund test assets, decrypt holdings, check **Protect** for ETH and any other assets to keep, set reserves, order and period budget, then save. Confirm each wallet prompt. The browser publicly wraps a fixed 3,000 test USDC into the exchange and moves a private portion of up to 1,000 into the vault. The recorded script used a 1,100 test USDC top-up. Each other asset has a confidential mint, including zero deposits.
+4. **Send** — Open or paste the request under **Send**. Check the address and amount. Choose **Encrypt & send**, then **Check this payment**. Save the transaction hash. If confirmation is delayed, check the original reference before starting another payment. The contract rejects duplicate references per vault.
+5. **Verify** — The recipient opens **Receipt**, enters the confirmed transaction hash and optionally pastes the original request to check the amount, reference and address. Decrypt before providing the service. A zero receipt means unpaid. The owner can also see the funding breakdown. Use **Lock private view** when finished.
 
-| Who | What gets in the way |
+## What the contracts do
+
+- [HiddenPortfolio](./contracts/hidden/HiddenPortfolio.sol) holds five distinct confidential token balances. Zama FHE computes eligible balances, conversion fees, budget checks and encrypted selections. The app implements full protection through an encrypted maximum reserve. Private payment amounts use six decimal places. The owner can withdraw test assets and change reserves. An active period cannot be refilled by editing the policy.
+- [HiddenAsset and HiddenExchange](./contracts/hidden/HiddenAsset.sol) implement four synthetic test tokens and a vault-specific prefunded exchange. Each test unit represents one test dollar. The exchange pays the shortfall in [confidential test USDC](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78). The vault charges 0.5% of the shortfall, rounded half up to the nearest micro-unit. Shares are nontransferable personal accounting units. There is no external liquidity market or real stock custody.
+- Each valid payment attempt sends all four non-USDC legs to the exchange, moves cUSDC from the exchange to the vault and transfers cUSDC from the vault to the payee. Unused legs carry encrypted zero. A private budget or liquidity failure selects zero throughout. The payment event contains a reference, recipient and encrypted receipt handle. Invalid public inputs, missing policy, expiry and replay can still revert.
+- The receipt derives from the amount returned by the confidential token. The [browser](./apps/web/hidden.ts) checks contract code, transaction sender, event, stored receipt and token transfer path. Only authorized decryption establishes the amount. The [public checker](./scripts/check-hidden.mjs) checks deployed bytecode, both event layouts, raw token balances, holdings, reserves, legs, fees, shares and receipt permissions. It samples the owner, payee, one unrelated address and public decryption.
+
+## Privacy boundaries
+
+| Reader | What they can learn |
 | --- | --- |
-| A freelancer getting paid in USDC | You want to keep some cash and put the rest into ETH. You repeat the same swap after every payment. |
-| A team running several agents | One agent runs out of funds while another sits on a balance it barely uses. Someone has to keep topping them up. |
-| A wallet owner willing to trade | You'd exchange some USDC for ETH, but you need to keep enough cash for Friday's bills. |
+| Sender | Own portfolio, reserves, budget, fees, shares, sale breakdown and receipt |
+| Recipient | Amount transferred to them and their own token balance. No sender holdings, funding legs, fees or remaining budget |
+| Other client or observer | Public addresses, reference, timing, gas, token contracts, encrypted handles, order, stock permission, expiry, public wrapping and withdrawal asset |
 
-These are the decisions we want the owner to make once and the wallet to enforce every time.
+**Address reuse can link clients.** The app does not anonymize counterparties. Use separate wallets per client to reduce linkage. Common funding sources may still connect them. Gas can differ between transactions. Public balances outside this vault and past public demos stay visible. Keep decrypted screens and invoice links private. The app stores the vault address and last payment reference locally.
 
-## The Solution
+## Verify the build and evidence
 
-**Vaultide turns your wallet into a personal liquidity pool.** You choose the assets your agent can use, the balances it must leave alone and the people it can pay. The agent asks the vault to carry out a specific payment.
-
-The idea is to give your agent enough information to pay the bill while keeping your portfolio and remaining budget private.
-
-### How It Works
-
-1. **You set the rules.** Pay this supplier up to $400 including fees. Use USDC first, then BNB and SOL. Leave ETH alone.
-2. **Your agent submits the invoice.** The supplier wants exactly 350 USDC.
-3. **The vault checks your rules.** It looks for a way to cover the missing 250 USDC within your budget.
-4. **The supplier gets paid.** You get a receipt showing what the vault sold, what it cost and what you still own.
-
----
-
-## Core Features
-
-### Pay from multiple assets
-
-The supplier only needs to accept USDC. Here's the default example in Liquidity Lab.
-
-```mermaid
-flowchart LR
-    A["100 USDC on hand"] --> M["Supplier receives 350 USDC"]
-    B["$150 of BNB"] --> S["Swap for 250 USDC"]
-    C["$101.25 of SOL"] --> S
-    S --> M
-    S --> F["$1.25 fee"]
+```sh
+npm test
+npm run typecheck
+npx playwright install chromium
+npm run test:browser
+npm run check:hidden
 ```
 
-| Your wallet | Before | Used | After |
-| --- | ---: | ---: | ---: |
-| USDC | $100 | $100 | $0 |
-| BNB | $150 | $150 | $0 |
-| SOL | $550 | $101.25 | $448.75 |
-| ETH · protected | $800 | $0 | $800 |
-| Tokenized NVIDIA · no quote in this example | $400 | $0 | $400 |
-| **Total** | **$2,000** | **$351.25** | **$1,648.75** |
+Build before checking bytecode. The public audit needs no wallet. For the original demo operator, `npm run verify:hidden` rechecks the recorded transactions using both demo wallets for Zama user decryption. It expects the recorded end state. `npm run demo:hidden` is a transaction-sending, resumable script bound to the original demo addresses and manifest. It has a 0.005 tBNB gas cap. Use the browser deployment steps above for a fresh wallet pair.
 
-The 0.5% example fee applies only to the $250 you need to convert. That's $1.25. **Your supplier gets 350 USDC. Your agent has $48.75 left in its budget.**
+The operator scripts use only the ignored root `.env` with `BSC_TESTNET_RPC_URL`, `DEPLOYER_PRIVATE_KEY` and `RECIPIENT_PRIVATE_KEY`. Use disposable testnet keys only. Never commit this file or include it in a website build.
 
-Try protecting SOL as well. Your wallet is still worth $2,000, but the agent can now use only $250. The payment fails.
+## Other tools
 
-### Choose what you receive
-
-Your client pays you **500 USDC**. You want 60% in USDC and 40% in ETH.
-
-The wallet keeps 300 USDC and sends 200 USDC for conversion. After a $1 fee, you receive **$199 worth of ETH**. Your client never needs to know your preferred split.
-
-### Provide liquidity
-
-Suppose someone wants to sell ETH for 80 USDC. You have 100 USDC and want to keep at least 20 for yourself. You could let your agent fill that trade and collect a fee.
-
-| What happens next | Effect on your trade |
-| --- | ---: |
-| You earn 0.15% on 80 USDC | +$0.12 |
-| The ETH you received falls 5% | −$4.00 |
-| **Difference compared with keeping your USDC** | **−$3.88** |
-
-This is why providing liquidity needs **separate permission**. Paying a bill spends money you intended to spend. Filling a trade changes which assets you own and which prices you’re exposed to.
-
-The longer-term goal is to let willing wallet owners fill each other's trades without publishing how much inventory they have left.
-
----
-
-## Why a personal LP token?
-
-Imagine Alice deposits $10,000 in crypto and Bob deposits $10,000 in USDC. Alice's crypto falls by 50%. USDC holds at $1.
-
-| Where they put the money | Alice owns | Bob owns |
-| --- | ---: | ---: |
-| One shared pool, split equally | $7,500 | $7,500 |
-| Two personal vaults | $5,000 | $10,000 |
-
-Bob loses $2,500 in the shared pool because he owns half of Alice's crypto too. With a personal vault, **each owner keeps the gains and losses on their own holdings**.
-
-Vaultide's proposed personal liquidity provider token (**pLP**) records your share of your vault. In the invoice example, you start with 2,000 shares worth $1 each. The vault redeems 351.25 shares, leaving you with 1,648.75 shares. Their price can change as your assets rise or fall.
-
-The supplier never has to accept pLP. They receive USDC.
-
----
-
-## Technical Challenges
-
-### Can the agent spend tokenized stocks?
-
-If you permit the sale and a buyer offers an acceptable price, a supported stock token could help pay the invoice. The simulator gives NVIDIA a fixed **No route** label to demonstrate what happens when a quote is unavailable.
-
-A real integration must check the specific token, trading venue and eligibility rules. [Ondo's NVDAon documentation](https://app.ondo.finance/assets/nvdaon) explains why holding a token and redeeming it directly with its issuer require different checks. We haven't verified a live NVDAon route for Vaultide.
-
-### Who gets to see the balance?
-
-We plan to use Zama's fully homomorphic encryption to check spending limits and reserves while those values stay encrypted. Here's the intended flow.
-
-```mermaid
-flowchart TD
-    O["Owner sets private limits"] --> V["Vault checks the request on BNB Chain"]
-    A["Agent submits an invoice"] --> V
-    V -->|Declined| D["Agent sees a decline"]
-    V -->|Approved| X["Exchange permitted assets"]
-    X --> P["Verify the supplier received the full amount"]
-    P --> R["Owner sees the funding breakdown"]
-```
-
-The agent would learn whether its request went through. Repeated attempts could still reveal a limit. Public deposits, withdrawals and timing could also expose parts of a payment, even with [confidential swaps](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps).
-
-### What if only one swap succeeds?
-
-If BNB sells but the SOL quote expires, the supplier could still be short. The vault needs to track the proceeds, prevent another payment from spending them and either complete the invoice or return the available funds. **A payment counts as complete only when the supplier receives the full amount.**
-
----
-
-## Tech Stack
-
-| Component | Technology | Status |
-| --- | --- | --- |
-| Liquidity Lab | HTML, CSS and JavaScript | Runs locally in a browser |
-| Private balances and spending rules | Solidity and [Zama on BNB Smart Chain testnet](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) | Planned first build |
-| Agent payments | TypeScript client with limited permissions | Planned first build |
-| Cross-chain conversions | [NEAR Intents](https://docs.near-intents.org/resources/faqs.md) | Planned quote preview. NEAR Intents has no testnet deployment. |
-
-The first testnet demo will use test assets on BNB Chain. A separate NEAR quote would show a possible conversion path. Executing it would require a live integration.
-
-## Quick Start
-
-1. Download [liquidity-lab.html](./liquidity-lab.html) and open it in your browser. No installation or wallet connection is needed.
-2. In **Pay a merchant**, select **Simulate payment** to see the receipt. Lower the budget to $350 and try again to see why fees matter.
-3. Choose **Receive funds** to change the USDC and ETH split.
-4. Choose **Provide liquidity** and move the ETH price slider to see when the fee covers your loss.
-5. Scroll to **LP tokens** and change the size of the market drop to see who bears the loss.
-
-On Windows, you can also launch the simulator from the project folder.
-
-```powershell
-Start-Process .\liquidity-lab.html
-```
-
-Each scenario starts from the balances you enter. The simulator uses fictional rates, assumes USDC is worth $1 and excludes gas, taxes and slippage.
-
-**What we want to learn first** is whether teams managing several agents spend less time refilling wallets. A month-long pilot would track manual top-ups, failed payments, fees and unwanted sales against a separate USDC wallet.
-
-See [AGENTS.md](./AGENTS.md) for the implementation plan and acceptance tests.
+**Public tools** contains separate price estimates, public swaps, allocation and cross-chain experiments. These do not settle confidential vault payments. CoinGecko prices are indicative. See the [older demos](./docs/previous-demos.md), [offline teaching example](./liquidity-lab.html) and [submission checklist](./docs/submission-readiness.md). This is an unaudited testnet prototype. Do not send real funds.
